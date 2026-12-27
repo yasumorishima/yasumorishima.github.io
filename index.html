@@ -4,161 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Yasunori Morishima — yasumorishima.github.io</title>
-<meta name="description" content="盛島康徳の個人サイト。ここに置いているツールと、ブログ・プロフィールへの入口です。">
+<title>作って、公開しているもの — Yasunori Morishima</title>
+<meta name="description" content="盛島康徳の個人サイト。野球の3D、日本の地図、学習サイトなど、作って公開しているものへの入口です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&amp;display=swap">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  body, h1, h2, h3, p, ol, ul, figure { margin: 0; }
-  ul { padding: 0; list-style: none; }
+  body, h1, h2, p { margin: 0; }
 
   :root {
-    --paper:      #eef1f4;
-    --card:       #ffffff;
-    --card-edge:  #d7dde4;
-    --text:       #222c37;
-    --text-dim:   #5c6874;
-    --text-faint: #8a959f;
-    --ember:      #e05a1c;
-    --signal:     #1a7a99;
-    --shadow:     0 1px 2px rgba(20,26,33,.06), 0 6px 20px rgba(20,26,33,.05);
-    --jp: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic",
-          "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo", system-ui, sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas,
-            "Roboto Mono", "Droid Sans Mono", monospace;
+    --paper: #eef1f4;
+    --text: #18212b;
+    --lead: #36424e;
+    --dim: #4a5663;
+    --button: #ffffff;
+    --button-edge: #8795a2;
+    --rule: #b9c4cf;
+    --link: #0f5f7c;
+    --arrow: #b8420f;
+    --focus: #0f7ea6;
+    --band: #111a23;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper:#10161d; --card:#1a222c; --card-edge:#2c3743; --text:#dde4ea;
-      --text-dim:#9aa7b3; --text-faint:#6d7b88; --ember:#ff7a3d; --signal:#4fb6d4;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.28);
+      --paper: #18222c;
+      --text: #eef2f5;
+      --lead: #cbd5dd;
+      --dim: #b1bec9;
+      --button: #22303c;
+      --button-edge: #6f8190;
+      --rule: #40505e;
+      --link: #7fcbe4;
+      --arrow: #ff9a63;
+      --focus: #7fcbe4;
+      --band: #0b1117;
     }
   }
 
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     background: var(--paper);
     color: var(--text);
-    font-family: var(--jp);
-    font-size: 16px;
-    line-height: 1.75;
+    font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    line-height: 1.65;
     -webkit-text-size-adjust: 100%;
   }
-  .wrap {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 40px 18px 80px;
-    display: flex;
-    flex-direction: column;
-    gap: 34px;
+  a { color: var(--link); text-decoration: none; }
+  a:hover .t, a:focus-visible .t { text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 18px; }
+  h1 { font-size: 31px; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
+  h1 span { display: inline-block; }
+  h2 { font-size: 24px; font-weight: 900; line-height: 1.3; scroll-margin-top: 20px; }
+
+  header.wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .who { font-size: 13px; color: var(--dim); }
+  .who strong { display: block; font-size: 15px; color: var(--text); }
+  .lead { font-size: 15px; line-height: 1.75; color: var(--lead); }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  nav a {
+    display: flex; align-items: center; min-height: 44px; padding: 0 16px;
+    border: 1px solid var(--button-edge); border-radius: 4px;
+    background: var(--button); color: var(--text);
+    font-size: 15px; font-weight: 700;
+  }
+  nav a:hover { border-color: var(--text); }
+
+  section { padding: 0 0 48px; }
+  section .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .band {
+    padding-top: 40px; margin-bottom: 40px; background: var(--band);
+    --text: #ffffff; --dim: #b9c5cf; --arrow: #ff9a63; --focus: #7fcbe4;
+    color: var(--text);
   }
 
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--text-faint);
+  /* スマホ：最初の1つは大きな絵、残りは小さな絵を左に置いた行 */
+  .items { display: flex; flex-direction: column; gap: 20px; }
+  .item { display: flex; align-items: flex-start; gap: 14px; min-width: 0; color: var(--text); }
+  .item img { display: block; flex: none; width: 124px; height: 80px; object-fit: cover; border-radius: 5px; background: #1b2530; }
+  .txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .name { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .name svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--arrow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .desc { font-size: 13px; line-height: 1.6; color: var(--dim); }
+  .tag { flex: none; padding: 4px 6px; border: 1px solid #7f8d9a; border-radius: 3px; font-size: 12px; line-height: 1; color: var(--dim); }
+  .item:first-child { flex-direction: column; gap: 10px; }
+  .item:first-child img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
+  .item:first-child .name { font-size: 18px; }
+  .item:first-child .desc { font-size: 14px; }
+
+  .links { display: grid; grid-template-columns: 1fr; }
+  .links a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .links .name { font-size: 17px; }
+  .links .name svg { stroke: var(--link); }
+
+  @media (min-width: 700px) {
+    .wrap { padding: 0 20px; }
+    h1 { font-size: 50px; line-height: 1.2; }
+    h2 { font-size: 30px; }
+    header.wrap { padding-top: 56px; padding-bottom: 48px; flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 40px; }
+    .intro { flex: 1 1 520px; gap: 14px; }
+    .who { font-size: 15px; }
+    .who strong { display: inline; margin-right: 1em; }
+    .lead { font-size: 17px; }
+    nav { display: flex; flex-wrap: wrap; }
+    section { padding-bottom: 68px; }
+    section .wrap { gap: 22px; }
+    .band { padding-top: 60px; margin-bottom: 60px; }
+
+    .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 26px; }
+    .item, .item:first-child { flex-direction: column; gap: 10px; }
+    .item img, .item:first-child img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
+    .name, .item:first-child .name { font-size: 17px; }
+    .desc, .item:first-child .desc { font-size: 14px; line-height: 1.65; }
+    .links { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+    .links .desc { font-size: 13px; }
   }
-  h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
-  h1 small { display: block; font-size: 14px; font-weight: 400; color: var(--text-dim); letter-spacing: 0; margin-top: 2px; }
-  h2 { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
-  p  { color: var(--text-dim); font-size: 14.5px; }
-
-  header { display: flex; flex-direction: column; gap: 10px; }
-
-  section { display: flex; flex-direction: column; gap: 12px; }
-  .sec-head { display: flex; flex-direction: column; gap: 1px; }
-
-  .card {
-    display: block;
-    background: var(--card);
-    border: 1px solid var(--card-edge);
-    border-left: 3px solid var(--ember);
-    border-radius: 3px;
-    box-shadow: var(--shadow);
-    padding: 16px 18px;
-    text-decoration: none;
-    color: inherit;
-  }
-  .card:hover { border-color: var(--ember); }
-  .card:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
-  .card .name { font-size: 16.5px; font-weight: 700; }
-  .card .desc { font-size: 13.5px; color: var(--text-dim); margin-top: 3px; line-height: 1.65; }
-  .card .path {
-    font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
-    margin-top: 8px; word-break: break-all;
-  }
-  .card .note { font-size: 12px; color: var(--text-faint); margin-top: 6px; }
-
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a {
-    font-size: 13.5px; font-weight: 700; text-decoration: none;
-    color: var(--signal);
-    border: 1px solid var(--card-edge);
-    border-radius: 999px;
-    padding: 7px 14px;
-    background: var(--card);
-  }
-  .links a:hover { border-color: var(--signal); }
-  .links a:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
-
-  footer {
-    border-top: 1px solid var(--card-edge);
-    padding-top: 16px;
-    font-size: 12.5px;
-    color: var(--text-faint);
+  @media (min-width: 1000px) {
+    .maps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ball { grid-template-columns: 2fr 1fr 1fr; gap: 28px 24px; }
+    .ball .item:first-child { grid-row: span 2; gap: 14px; }
+    .ball .item:first-child img { aspect-ratio: 4 / 3; }
+    .ball .item:first-child .name { font-size: 24px; }
+    .ball .item:first-child .desc { font-size: 16px; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <span class="eyebrow">yasumorishima.github.io</span>
-    <h1>Yasunori Morishima
-      <small>盛島康徳 — Manufacturing Engineer &amp; Data Analyst</small>
-    </h1>
-    <p>このドメインに置いているものの入口です。</p>
-  </header>
+<header class="wrap">
+  <div class="intro">
+    <p class="who"><strong>Yasunori Morishima</strong>盛島康徳 — Manufacturing Engineer &amp; Data Analyst</p>
+    <h1><span>作って、</span><span>公開しているもの</span></h1>
+    <p class="lead">野球の3D、日本の地図、学習サイトなど15個。絵を押すと、そのサイトが開きます。</p>
+  </div>
+  <nav aria-label="このページの中">
+    <a href="#yakyu">野球</a>
+    <a href="#chizu">地図と地球</a>
+    <a href="#tsukau">学ぶ・使う</a>
+    <a href="#kiji">記事と記録</a>
+  </nav>
+</header>
 
+<main>
   <section>
-    <div class="sec-head">
-      <span class="eyebrow">Tools</span>
-      <h2>ツール</h2>
+    <div class="wrap">
+      <h2 id="yakyu">野球</h2>
+      <div class="items ball">
+      <a class="item" href="/mlb-win-probability/">
+        <img src="/images/win.webp" width="960" height="540" alt="3Dの球場で、打球が右へ伸びていく場面">
+        <span class="txt">
+          <span class="name"><span class="t">MLB 勝利確率</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">2022〜2026年の全試合。一打で、勝つ見込みがどれだけ動いたかを3Dで見られます。</span>
+        </span>
+      </a>
+      <a class="item" href="/mlb-bat-tracking-dashboard/">
+        <picture><source media="(max-width: 699px)" srcset="/images/bat-small.webp"><img src="/images/bat.webp" width="630" height="354" alt="大谷翔平、ジャッジ、平均の打者の3Dが並んでスイングする場面" loading="lazy"></picture>
+        <span class="txt">
+          <span class="name"><span class="t">MLB バットトラッキング</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">大谷翔平のスイングを、平均の打者と並べて比べます。</span>
+        </span>
+      </a>
+      <a class="item" href="/npb-prediction/">
+        <img src="/images/npb.webp" width="408" height="230" alt="甲子園に並ぶ、球団ごとの勝ち数の柱" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">プロ野球の予測と答え合わせ</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">2026年の順位予測は当たったか。12球団の勝ち数を並べて見ます。</span>
+        </span>
+      </a>
+      <a class="item" href="/baseball-mlops/">
+        <img src="/images/mlops.webp" width="768" height="360" alt="球場に積み上がる、選手の数だけの玉" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">MLB 成績予測と答え合わせ</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">選手1人が玉1個。ほぼ予測どおりだった人が、黄色い所に落ちます。</span>
+        </span>
+      </a>
+      <a class="item" href="/wbc-scouting/">
+        <img src="/images/wbc.webp" width="560" height="315" alt="打者と捕手のうしろから、投手のほうを見た3Dの球場" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">WBC 2026 を3Dで見る</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">国際大会の名場面を、球場の中から見られます。</span>
+        </span>
+      </a>
+      </div>
     </div>
-    <a class="card" href="/fire-gapps/">
-      <div class="name">Fire タブレット Google Play 導入ヘルパー</div>
-      <div class="desc">Fire タブレットで開くと Fire OS を自動判定し、必要な APK 4本をインストール順どおりに表示します。順番と進捗を画面が覚えます。</div>
-      <div class="path">/fire-gapps/</div>
-      <div class="note">非公式・自己責任のツールです（詳細はページ末尾の免責を参照）</div>
-    </a>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 id="chizu">地図と地球</h2>
+      <div class="items maps">
+      <a class="item" href="/japan-wildlife-sightings/?view=3d#8.35/39.75/140.4/-20/58">
+        <img src="/images/wild.webp" width="960" height="540" alt="秋田県のあたりに、記録の数だけ柱が立った立体の地図" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">全国 鳥獣出没マップ</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">クマやイノシシなどの目撃・出没。自治体が公開を認めている記録を集めた地図です。</span>
+        </span>
+      </a>
+      <a class="item" href="/japan-geohazard-monitor/3d/">
+        <img src="/images/quake.webp" width="640" height="360" alt="日本列島の下に、地震の点が深いところまで並ぶ立体の地図" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">日本の地震 3D地図</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">1983〜2024年、マグニチュード4以上の地震を、深さも分かる立体で見られます。</span>
+        </span>
+      </a>
+      <a class="item" href="/plateau-3d/">
+        <img src="/images/city.webp" width="960" height="472" alt="海の側から見た、みなとみらいの3D" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">日本の街を3Dで飛ぶ</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">みなとみらいなど38か所。昼・夕景・夜景を切り替えられます。</span>
+        </span>
+      </a>
+      <a class="item" href="/japan-road-traffic/">
+        <img src="/images/road.webp" width="600" height="338" alt="日本列島の道路に、車の台数の棒が立つ立体の地図" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">全国の道路、車の量</span><span class="tag">英語</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">国道や高速道路を1時間に何台通るか、平日の平均を立体の地図で見られます。</span>
+        </span>
+      </a>
+      <a class="item" href="/hormuz-ship-tracker/3d.html">
+        <img src="/images/ship.webp" width="960" height="540" alt="ホルムズ海峡に白い点が散らばる地図" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">ホルムズ海峡の船</span><span class="tag">英語</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">レーダー衛星に写った、船ほどの大きさの物の位置です。</span>
+        </span>
+      </a>
+      <a class="item" href="/earth-vital-signs/globe.html">
+        <img src="/images/globe.webp" width="740" height="416" alt="日本のまわりの海が、暖かいほど赤く塗られた地球" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">海の熱の地球儀</span><span class="tag">英語</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">いまの海が、いつもの年より暖かいか冷たいかを、回せる地球儀で見られます。</span>
+        </span>
+      </a>
+      </div>
+    </div>
   </section>
 
   <section>
-    <div class="sec-head">
-      <span class="eyebrow">Blog</span>
-      <h2>ブログ</h2>
+    <div class="wrap">
+      <h2 id="tsukau">学ぶ・使う</h2>
+      <div class="items tools">
+      <a class="item" href="https://iqjbc-7aaaa-aaaaj-qnnsa-cai.icp0.io/">
+        <img src="/images/learn.webp" width="960" height="540" alt="ブロックをつないで、ねこを動かすプログラミングの画面" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">学習サイト</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">小学生向けの算数、プログラミング、将棋、星空。広告も登録もありません。</span>
+        </span>
+      </a>
+      <a class="item" href="https://mirai-gikai-yokohama.vercel.app">
+        <img src="/images/mirai.webp" width="480" height="270" alt="議案の場所に印が付いた、横浜市の立体地図" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">みらい議会＠横浜市</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">横浜市会の議案を、やさしい言葉で読めます。</span>
+        </span>
+      </a>
+      <a class="item" href="https://play.google.com/store/apps/details?id=com.diary.daily">
+        <img src="/images/diary.webp" width="600" height="337" alt="日記、記録、カレンダーの3つの画面" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">連用日記</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">さっと書ける、Android の日記アプリです。Google Play が開きます。</span>
+        </span>
+      </a>
+      <a class="item" href="/fire-gapps/">
+        <img src="/images/fire.webp" width="792" height="446" alt="作業前の準備のチェック欄が3つ並ぶ画面" loading="lazy">
+        <span class="txt">
+          <span class="name"><span class="t">Fire タブレット導入ヘルパー</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          <span class="desc">Google Play を入れる手順を、順番どおりに出します。非公式・自己責任です。</span>
+        </span>
+      </a>
+      </div>
     </div>
-    <a class="card" href="/quarto-blog/">
-      <div class="name">Quarto Blog</div>
-      <div class="desc">データ分析・OSS・自動化まわりの技術記事（英語）。</div>
-      <div class="path">/quarto-blog/</div>
-    </a>
   </section>
 
   <section>
-    <div class="sec-head">
-      <span class="eyebrow">Elsewhere</span>
-      <h2>ほかの場所</h2>
-    </div>
-    <div class="links">
-      <a href="https://github.com/yasumorishima">GitHub</a>
-      <a href="https://zenn.dev/shogaku">Zenn</a>
-      <a href="https://dev.to/yasumorishima">DEV.to</a>
-      <a href="https://www.kaggle.com/yasunorim">Kaggle</a>
+    <div class="wrap">
+      <h2 id="kiji">記事と記録</h2>
+      <div class="links">
+      <a href="https://github.com/yasumorishima"><span class="name"><span class="t">GitHub</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="desc">プログラムと制作の記録</span></a>
+      <a href="https://zenn.dev/shogaku"><span class="name"><span class="t">Zenn</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="desc">記事（日本語）</span></a>
+      <a href="https://dev.to/yasumorishima"><span class="name"><span class="t">DEV.to</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="desc">記事（英語）</span></a>
+      <a href="/quarto-blog/"><span class="name"><span class="t">Quarto Blog</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="desc">データ分析の記事（英語）</span></a>
+      <a href="https://www.kaggle.com/yasunorim"><span class="name"><span class="t">Kaggle</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span><span class="desc">データ分析の公開ノート</span></a>
+      </div>
     </div>
   </section>
+</main>
 
-  <footer>プロフィールと制作物の一覧は <a href="https://github.com/yasumorishima">GitHub</a> にまとめています。</footer>
-</div>
 </body>
 </html>
